@@ -5,3 +5,6 @@ tmux/dot-config/tmux/plugins/
 nvim/dot-config/nvim/plugin/
 
 config-backup-*/
+
+.zsh_secrets
+dot-zsh_secrets

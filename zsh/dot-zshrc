@@ -48,3 +48,5 @@ export CUDA_PATH=/opt/cuda
 export PATH=$PATH:/opt/cuda/bin
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/opt/cuda/lib64
 export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
+
+[ -f ~/.zsh_secrets ] && source ~/.zsh_secrets
