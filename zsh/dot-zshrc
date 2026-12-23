@@ -1,0 +1,50 @@
+# Use powerline
+USE_POWERLINE="true"
+# Has weird character width
+# Example:
+#    is not a diamond
+HAS_WIDECHARS="false"
+# Source manjaro-zsh-configuration
+if [[ -e /usr/share/zsh/manjaro-zsh-config ]]; then
+  # source /usr/share/zsh/manjaro-zsh-config
+fi
+# Use manjaro zsh prompt
+if [[ -e /usr/share/zsh/manjaro-zsh-prompt ]]; then
+  # source /usr/share/zsh/manjaro-zsh-prompt
+fi
+
+# History configuration
+HISTFILE=~/.zsh_history
+HISTSIZE=10000
+SAVEHIST=10000
+setopt appendhistory
+setopt sharehistory
+setopt incappendhistory
+
+# Enable vi mode
+bindkey -v
+bindkey '^R' history-incremental-search-backward
+
+# --- Tmux auto-start ---
+# Only run if not already in a tmux session
+if [ -z "$TMUX" ]; then
+  # Attach to the last session, or create a new one
+  tmux attach || tmux new-session
+fi
+
+alias vim="nvim"
+alias harmoniaup="rclone copy --update -L -v /home/vinicius/Documents/Harmonia\ Engenharia/ GoogleDrive-Harmonia:Harmonia\ Engenharia/"
+alias harmoniadown="rclone copy --update -L -v GoogleDrive-Harmonia:Harmonia\ Engenharia/ /home/vinicius/Documents/Harmonia\ Engenharia/"
+alias harmoniasync="harmoniadown & harmoniaup"
+alias MOP="cd /home/vinicius/Documents/Harmonia\ Engenharia/Contratos/CTRT-2601-DC-13-Vila\ Operária"
+
+eval "$(starship init zsh)"
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+export CUDA_PATH=/opt/cuda
+export PATH=$PATH:/opt/cuda/bin
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/opt/cuda/lib64
+export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"

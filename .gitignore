@@ -1,0 +1,7 @@
+# TPM clones these files itself
+tmux/dot-config/tmux/plugins/
+
+# nvim's compiled plugin output
+nvim/dot-config/nvim/plugin/
+
+config-backup-*/
