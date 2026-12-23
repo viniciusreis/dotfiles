@@ -2,7 +2,7 @@
 return {
   settings = {
     Lua = {
-      diagnostics = { globals = { 'vim', 'Snacks' } },
+      diagnostics = { globals = { 'Snacks' } },
       completion = { callSnippet = 'Replace' },
       telemetry = { enable = false },
       workspace = { checkThirdParty = false },

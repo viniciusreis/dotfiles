@@ -24,7 +24,6 @@ return {
     local luasnip = require 'luasnip'
     luasnip.config.setup {}
     require('luasnip.loaders.from_vscode').lazy_load()
-
     cmp.setup {
       snippet = {
         expand = function(args)
@@ -55,6 +54,7 @@ return {
       },
 
       sources = {
+        { name = 'lazydev', group_index = 0 },
         { name = 'nvim_lsp', group_index = 2 },
         { name = 'luasnip', group_index = 2 },
         { name = 'path', group_index = 2 },
@@ -64,6 +64,7 @@ return {
       formatting = {
         format = function(entry, vim_item)
           local menu_icon = {
+            lazydev = '[Dev]',
             nvim_lsp = '[LSP]',
             emmet_vim = '[Emmet]',
             luasnip = '[Snip]',

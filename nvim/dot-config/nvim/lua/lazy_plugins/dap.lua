@@ -1,3 +1,5 @@
+local _ = vim.apo.nvim_create_autocmd
+
 -- lua/lazy_plugins/dap.lua
 return {
   'mfussenegger/nvim-dap',
@@ -116,6 +118,7 @@ return {
     map('n', '<leader>du', dapui.toggle, { desc = '[D]ebug: Toggle [U]I' })
     map('n', '<leader>dt', dap.terminate, { desc = '[D]ebug: [T]erminate' })
     map({ 'n', 'v' }, '<leader>de', function()
+      --@diagnostic disable-next-line: missing-fields
       dapui.eval(nil, { enter = true })
     end, { desc = '[D]ebug: [E]val expression' })
 
