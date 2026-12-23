@@ -161,12 +161,13 @@ Breakpoint signs: `●` normal, `◆` conditional or log point, `▶` current li
 | --- | --- |
 | `<C-Space>` | Trigger completion |
 | `<C-n>` / `<C-p>` | Next / previous item |
-| `<C-y>` | Confirm selection |
-| `<C-b>` / `<C-f>` | Scroll docs |
+| `<C-y>` | Accept |
+| `<C-e>` | Cancel |
 | `<Tab>` / `<S-Tab>` | Next / previous snippet placeholder |
+| `<C-k>` | Toggle signature help |
 | `<C-S>` | Signature help (Neovim built-in) |
 
-The right-hand column of each menu entry names its source: `[LSP]`, `[Snip]`, `[Path]`, `[Emmet]`. For signature help use `<C-S>`, a Neovim built-in, which shows the signature in a float with the current parameter highlighted.
+Completion is blink.cmp: LSP, path, snippets, buffer and LazyDev in one plugin, with signature help and snippet navigation built in. It replaced nvim-cmp and its five source plugins, which were calling APIs removed in Neovim 0.13 and 0.14.
 
 Accepting a C++ function completion inserts placeholder arguments, because clangd runs with `--function-arg-placeholders`.
 
@@ -248,15 +249,11 @@ These live in the repo, not in Neovim, so they travel with the code.
 ## Open items
 
 - [ ] Push the dotfiles repo. Nothing is off-machine yet, which was the point of building it.
-- [ ] Test the restore before trusting it: clone into a throwaway `HOME` and run `install.sh`. Most dotfiles repos have one thing that only breaks on a clean machine.
-- [ ] `<leader>xl` is mapped twice — `keymaps.lua` (diagnostic loclist) and `trouble.lua`. Lazy’s mapping is created second and wins, so the `keymaps.lua` line is dead code with a misleading description.
-- [ ] lazydev.nvim not installed. lua\_ls has no Neovim API types while editing the config, so `vim.apo` reads as valid.
-- [ ] `~/.zsh_secrets` (mode 600) for the codecompanion API key, sourced from `dot-zshrc`. The dotfiles repo is public.
+- [ ] Test the restore before trusting it: clone into a throwaway `HOME` and run `install.sh`.
+- [ ] Test blink.cmp — migrated but not yet exercised. Check placeholder args, `<Tab>` jumping, `<C-k>` signature, LazyDev `require` paths, and that `:checkhealth vim.deprecated` is clean. Also whether `<C-b>` / `<C-f>` still scroll the docs window.
+- [ ] Trim the server list: decide on `marksman` and `rust_analyzer`, drop the rest. Remove `cpptools` from `lsp.tools` — `dap.lua` already installs it.
+- [ ] Add `[ -f ~/.zsh_secrets ] && source ~/.zsh_secrets` to `dot-zshrc`, before putting any API key in it.
 - [ ] Delete `~/config-old` once nothing turns out to be missing.
-- [ ] `lua/config/lsp.lua` still carries the old version commented out at the bottom, including the apptainer `cmd` block.
-- [ ] Fifteen language servers installed for three languages in use.
-- [ ] `~/.config/clangd/config.yaml` is a Qt Creator leftover applying `UnusedIncludes: Strict` globally.
-- [ ] nvim-cmp and `cmp_luasnip` call APIs removed in Neovim 0.14 and 1.0. Migrating to blink.cmp would clear both; not urgent.
 
 ### Still to configure
 
