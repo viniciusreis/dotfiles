@@ -1,5 +1,3 @@
-local _ = vim.apo.nvim_create_autocmd
-
 -- lua/lazy_plugins/dap.lua
 return {
   'mfussenegger/nvim-dap',
